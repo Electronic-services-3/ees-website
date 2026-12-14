@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard – ELECTRONIC ENGINEERING SERVICES</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.5 "Segoe UI",system-ui,Arial,sans-serif;color:#1d2733;background:#f4f7fb;display:flex;min-height:100vh}
+aside{width:230px;background:#0a1f44;color:#cfdcf2;padding:20px 12px;flex-shrink:0}
+aside h1{font:700 .9rem Bahnschrift,"Segoe UI",sans-serif;color:#fff;padding:0 8px 16px;line-height:1.2}
+aside button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:9px 10px;border-radius:6px;cursor:pointer}
+aside button:hover,aside button.on{background:#1b3a78;color:#fff}
+main{flex:1;padding:24px;min-width:0}
+h2{font:700 1.5rem Bahnschrift,"Segoe UI",sans-serif;color:#0a1f44;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:#fff;border:1px solid #d8e0ec;border-radius:8px;padding:14px}
+.stat b{display:block;font-size:1.8rem;color:#1e6fd9}
+.card{background:#fff;border:1px solid #d8e0ec;border-radius:8px;padding:16px;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+input,select,textarea,button.b{font:inherit;padding:8px 10px;border:1px solid #b7c4d9;border-radius:6px;background:#fff}
+button.b{background:#1e6fd9;color:#fff;border-color:#1e6fd9;cursor:pointer}
+button.b.alt{background:#fff;color:#0a1f44;border-color:#b7c4d9}
+form.f{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-bottom:20px}
+form.f .full{grid-column:1/-1}
+form.f label{display:grid;gap:3px;font-weight:600;font-size:.85rem}
+.tag{display:inline-block;background:#e4eefc;color:#102a5c;border-radius:4px;padding:1px 8px;font-size:.8rem}
+.muted{color:#4a5565;font-size:.88rem}
+#toast{position:fixed;bottom:16px;right:16px;background:#0a1f44;color:#fff;padding:10px 16px;border-radius:6px;display:none}
+@media(max-width:760px){body{flex-direction:column}aside{width:100%;display:flex;flex-wrap:wrap;gap:4px}aside h1{width:100%}aside button{width:auto}form.f{grid-template-columns:1fr}}
+:focus-visible{outline:3px solid #4da3ff;outline-offset:2px}
+</style>
+</head>
+<body>
+<aside>
+ <h1>ELECTRONIC ENGINEERING SERVICES</h1>
+ <button data-v="dash" class="on">Dashboard</button><button data-v="projects">Projects</button>
+ <button data-v="enq">Customer Enquiries</button><button data-v="team" id="teamBtn">Team Management</button>
+ <button id="out">Logout</button>
+</aside>
+<main><p class="muted" id="who">Loading…</p><div id="view"></div></main>
+<div id="toast" role="status"></div>
+<script>
+const CONFIG = { SUPABASE_URL: "", SUPABASE_ANON_KEY: "" };   /* same values as index.html */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const S = JSON.parse(localStorage.getItem("ees_session") || "null");
+const logout = () => { localStorage.removeItem("ees_session"); location.href = "login.html"; };
+if (!S || S.exp < Date.now()) logout();
+const H = () => ({apikey: CONFIG.SUPABASE_ANON_KEY, Authorization: "Bearer " + S.token, "Content-Type": "application/json"});
+const toast = t => { const e = $("#toast"); e.textContent = t; e.style.display = "block"; setTimeout(() => e.style.display = "none", 3500); };
+async function api(path, opt = {}) {
+  const r = await fetch(CONFIG.SUPABASE_URL + "/rest/v1/" + path, {...opt, headers: {...H(), Prefer: "return=representation", ...(opt.headers || {})}});
+  if (r.status === 401) logout();
+  const t = await r.text(); const d = t ? JSON.parse(t) : null;
+  if (!r.ok) throw new Error(d?.message || "Request failed");
+  return d;
+}
+let me, people = [], view = "dash";
+const isOwner = () => me.role === "owner";
+const STATUSES = ["New","Planning","In Progress","Testing","Completed","Delivered"];
+const ENQ = ["New","In Review","Quoted","Confirmed","Closed"];
+const opts = (list, cur) => list.map(x => `<option ${x === cur ? "selected" : ""}>${esc(x)}</option>`).join("");
+
+async function init() {
+  try {
+    [me] = await api("profiles?id=eq." + S.uid);
+    if (!me) return logout();
+    people = await api("profiles?select=id,full_name,email,role");
+  } catch { return logout(); }
+  $("#who").textContent = `${me.full_name} · ${isOwner() ? "Founder & Owner (Super Admin)" : "Founder (Team Admin)"}`;
+  if (!isOwner()) $("#teamBtn").hidden = true;
+  show("dash");
+}
+document.querySelectorAll("aside button[data-v]").forEach(b => b.onclick = () => show(b.dataset.v));
+$("#out").onclick = logout;
+async function show(v) {
+  view = v; document.querySelectorAll("aside button[data-v]").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  try { await ({dash, projects, enq, team})[v](); } catch (e) { $("#view").innerHTML = `<div class="card">Could not load this page: ${esc(e.message)}</div>`; }
+}
+
+async function dash() {
+  const [p, e] = await Promise.all([api("projects?select=status,submitted,published"), api("enquiries?select=status")]);
+  const n = (a, f) => a.filter(f).length;
+  const cards = [["Total projects", p.length], ["Active projects", n(p, x => ["Planning","In Progress","Testing"].includes(x.status))],
+    ["Completed projects", n(p, x => ["Completed","Delivered"].includes(x.status))], ["New enquiries", n(e, x => x.status === "New")],
+    ["Pending enquiries", n(e, x => ["New","In Review","Quoted"].includes(x.status))], ["Awaiting approval", n(p, x => x.submitted && !x.published)], ["Team members", people.length]];
+  $("#view").innerHTML = `<h2>Dashboard</h2><div class="stats">${cards.map(c => `<div class="stat"><b>${c[1]}</b>${c[0]}</div>`).join("")}</div>`;
+}
+
+async function projects() {
+  const rows = await api("projects?order=created_at.desc");
+  $("#view").innerHTML = `<h2>Projects</h2>
+  <form class="f card" id="pf"><label class="full">Project name<input name="name" required></label>
+   <label>Customer or organization<input name="customer"></label><label>Engineering discipline<input name="discipline"></label>
+   <label>Status<select name="status">${opts(STATUSES, "New")}</select></label><label>Technologies (comma separated)<input name="tech"></label>
+   <label>Start date<input type="date" name="start_date"></label><label>Expected completion<input type="date" name="expected_completion"></label>
+   <label class="full">Description<textarea name="description" rows="3"></textarea></label>
+   <label class="full">Testing details<textarea name="testing_details" rows="2"></textarea></label>
+   <label class="full">Results<textarea name="results" rows="2"></textarea></label>
+   <label class="full">Photo (optional)<input type="file" name="img" accept="image/*"></label>
+   <div class="full"><button class="b">Add project</button></div></form>
+  ${rows.map(p => `<div class="card"><b>${esc(p.name)}</b> <span class="tag">${esc(p.status)}</span> ${p.published ? '<span class="tag">Published</span>' : p.submitted ? '<span class="tag">Awaiting approval</span>' : ""}
+   <div class="muted">${esc(p.customer)} · ${esc(p.discipline)}</div><p>${esc(p.description)}</p>
+   <div class="row"><select data-st="${p.id}">${opts(STATUSES, p.status)}</select>
+   ${!p.published && !p.submitted ? `<button class="b alt" data-sub="${p.id}">Submit for owner approval</button>` : ""}
+   ${isOwner() ? `<button class="b" data-pub="${p.id}" data-to="${!p.published}">${p.published ? "Unpublish" : "Approve and publish"}</button><button class="b alt" data-del="${p.id}">Delete</button>` : ""}</div></div>`).join("") || '<div class="card">No projects yet. Add your first one above.</div>'}`;
+  $("#pf").onsubmit = async e => {
+    e.preventDefault(); const f = e.target, v = n => f[n].value.trim() || null;
+    try {
+      let image_url = null; const file = f.img.files[0];
+      if (file) {
+        const path = crypto.randomUUID() + "/" + file.name.replace(/[^\w.\-]+/g, "_");
+        const u = await fetch(`${CONFIG.SUPABASE_URL}/storage/v1/object/project-media/${path}`, {method: "POST", headers: {apikey: CONFIG.SUPABASE_ANON_KEY, Authorization: "Bearer " + S.token, "Content-Type": file.type}, body: file});
+        if (!u.ok) throw new Error("Photo upload failed"); image_url = `${CONFIG.SUPABASE_URL}/storage/v1/object/public/project-media/${path}`;
+      }
+      await api("projects", {method: "POST", body: JSON.stringify({name: f.name.value.trim(), customer: v("customer"), discipline: v("discipline"), status: f.status.value,
+        technologies: (v("tech") || "").split(",").map(s => s.trim()).filter(Boolean), start_date: v("start_date"), expected_completion: v("expected_completion"),
+        description: v("description"), testing_details: v("testing_details"), results: v("results"), image_url, assigned_to: me.id})});
+      toast("Project added"); show("projects");
+    } catch (er) { toast(er.message); }
+  };
+  const patch = async (id, body, msg) => { try { await api("projects?id=eq." + id, {method: "PATCH", body: JSON.stringify(body)}); toast(msg); show("projects"); } catch (er) { toast(er.message); } };
+  document.querySelectorAll("[data-st]").forEach(s => s.onchange = () => patch(s.dataset.st, {status: s.value, ...(["Completed","Delivered"].includes(s.value) ? {actual_completion: new Date().toISOString().slice(0, 10)} : {})}, "Status updated"));
+  document.querySelectorAll("[data-sub]").forEach(b => b.onclick = () => patch(b.dataset.sub, {submitted: true}, "Submitted for approval"));
+  document.querySelectorAll("[data-pub]").forEach(b => b.onclick = () => patch(b.dataset.pub, {published: b.dataset.to === "true", completed_on: new Date().toISOString().slice(0, 10)}, b.dataset.to === "true" ? "Published to the website" : "Unpublished"));
+  document.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => { if (confirm("Delete this project permanently?")) { try { await api("projects?id=eq." + b.dataset.del, {method: "DELETE"}); show("projects"); } catch (er) { toast(er.message); } } });
+}
+
+async function enq() {
+  const rows = await api("enquiries?order=created_at.desc");
+  $("#view").innerHTML = `<h2>Customer Enquiries</h2>` + (rows.map(q => `<div class="card"><b>${esc(q.project_title)}</b> <span class="tag">${esc(q.status)}</span>
+   <div class="muted">${esc(q.customer_name)} · ${esc(q.organization)} · <a href="mailto:${esc(q.email)}">${esc(q.email)}</a> · ${esc(q.phone)}</div>
+   <div class="muted">${esc(q.discipline)} · Budget: ${esc(q.budget || "not given")} · Delivery: ${esc(q.delivery_date || "not given")} · ${new Date(q.created_at).toLocaleString()}</div>
+   <p>${esc(q.description)}</p>
+   <div class="row"><select data-es="${q.id}">${opts(ENQ, q.status)}</select>
+   ${isOwner() ? `<select data-as="${q.id}"><option value="">Unassigned</option>${people.map(p => `<option value="${p.id}" ${p.id === q.assigned_to ? "selected" : ""}>${esc(p.full_name)}</option>`).join("")}</select>` : ""}
+   ${q.attachment_path ? `<button class="b alt" data-file="${esc(q.attachment_path)}">Open attachment</button>` : ""}</div></div>`).join("") || '<div class="card">No enquiries to show.</div>');
+  const patch = async (id, body, m) => { try { await api("enquiries?id=eq." + id, {method: "PATCH", body: JSON.stringify(body)}); toast(m); } catch (er) { toast(er.message); } };
+  document.querySelectorAll("[data-es]").forEach(s => s.onchange = () => patch(s.dataset.es, {status: s.value}, "Status updated"));
+  document.querySelectorAll("[data-as]").forEach(s => s.onchange = () => patch(s.dataset.as, {assigned_to: s.value || null}, "Assignment saved"));
+  document.querySelectorAll("[data-file]").forEach(b => b.onclick = async () => {
+    const r = await fetch(`${CONFIG.SUPABASE_URL}/storage/v1/object/enquiry-files/${b.dataset.file}`, {headers: {apikey: CONFIG.SUPABASE_ANON_KEY, Authorization: "Bearer " + S.token}});
+    if (!r.ok) return toast("Could not open the file"); window.open(URL.createObjectURL(await r.blob()));
+  });
+}
+
+async function team() {
+  const log = await api("activity_log?order=created_at.desc&limit=20");
+  $("#view").innerHTML = `<h2>Team Management</h2>
+  <div class="card"><b>Accounts</b>${people.map(p => `<div class="row"><span>${esc(p.full_name)} · ${esc(p.email)}</span><span class="tag">${p.role === "owner" ? "Owner" : "Founder"}</span></div>`).join("")}
+  <p class="muted" style="margin-top:10px">To add or remove a team account, use Supabase → Authentication → Users → Invite user. There is no public sign-up.</p></div>
+  <div class="card"><b>Recent activity</b>${log.map(l => `<div class="muted">${new Date(l.created_at).toLocaleString()} · ${esc(l.action)} on ${esc(l.table_name)} by ${esc((people.find(p => p.id === l.user_id) || {}).full_name || "unknown")}</div>`).join("") || '<div class="muted">No activity yet.</div>'}</div>`;
+}
+init();
+</script>
+</body>
+</html>

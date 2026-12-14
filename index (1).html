@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ELECTRONIC ENGINEERING SERVICES – Engineering Ideas Into Real-World Solutions.</title>
+<meta name="description" content="Project-based engineering solutions in electronics, embedded systems, PCB development, FPGA, robotics, drones and automation.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230a1f44'/%3E%3Cpath d='M20 50h25l10-20 10 40 10-20h5' stroke='%234da3ff' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--navy:#0a1f44;--navy2:#102a5c;--ink:#1d2733;--steel:#4a5565;--blue:#1e6fd9;--sky:#4da3ff;--paper:#f4f7fb;--line:#d8e0ec;--white:#fff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--white)}
+h1,h2,h3{font-family:Bahnschrift,"Franklin Gothic Medium","Segoe UI",Arial,sans-serif;line-height:1.15;letter-spacing:-.01em}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+section.alt{background:var(--paper)}
+h2{font-size:clamp(1.7rem,3.4vw,2.4rem);color:var(--navy);margin-bottom:12px}
+.lead{max-width:62ch;color:var(--steel);margin-bottom:36px}
+/* nav */
+header{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:1px solid #1b3a78}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 .95rem/1.1 Bahnschrift,"Segoe UI",sans-serif;letter-spacing:.02em}
+nav ul{list-style:none;display:flex;gap:4px;padding:0}
+nav a{color:#cfdcf2;text-decoration:none;padding:8px 10px;border-radius:6px;font-size:.9rem}
+nav a:hover{background:#1b3a78;color:#fff}
+nav a.login{background:var(--blue);color:#fff}
+#menu{display:none;background:none;border:1px solid #3a5a9c;color:#fff;border-radius:6px;padding:6px 12px;font:inherit}
+@media(max-width:940px){#menu{display:block}nav{display:none;position:absolute;left:0;right:0;top:64px;background:var(--navy);padding:8px 20px 16px}nav.open{display:block}nav ul{flex-direction:column}}
+/* hero */
+.hero{background:var(--navy);color:#fff;padding:96px 0 88px;position:relative;overflow:hidden}
+.hero svg.pcb{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.trace{stroke:#2a5db0;stroke-width:2;fill:none}
+.pulse{stroke:var(--sky);stroke-width:3;fill:none;stroke-dasharray:40 900;animation:run 7s linear infinite}
+@keyframes run{to{stroke-dashoffset:-940}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}html{scroll-behavior:auto}}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(2.3rem,6vw,4.4rem);max-width:15ch;margin-bottom:20px}
+.hero p{max-width:60ch;color:#cfdcf2;font-size:1.1rem;margin-bottom:32px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 22px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer;font:600 1rem/1.4 inherit}
+.btn.ghost{background:transparent;border-color:#6b8cc7;color:#fff}
+.btn:hover{filter:brightness(1.12)}
+.btn.wa{background:#1a8f4c;border-color:#1a8f4c;padding:9px 16px;font-size:.92rem}
+/* grids */
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px}
+.card h3{color:var(--navy);margin-bottom:10px;font-size:1.2rem}
+.card ul{padding-left:18px;color:var(--steel)}
+.svc{border-top:4px solid var(--blue)}
+.founder{text-align:left}
+.avatar{width:64px;height:64px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 1.4rem Bahnschrift,sans-serif;margin-bottom:14px}
+.role{color:var(--blue);font-weight:600;margin-bottom:8px}
+.founder p{margin-bottom:6px}
+/* steps */
+ol.steps{list-style:none;padding:0;counter-reset:s;max-width:720px;border-left:3px solid var(--blue)}
+ol.steps li{counter-increment:s;padding:0 0 22px 28px;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:-17px;top:-2px;width:31px;height:31px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tags span{background:#e4eefc;color:var(--navy2);border-radius:4px;padding:2px 8px;font-size:.82rem}
+.proj img,.proj video{width:100%;border-radius:6px;margin-bottom:12px;background:#000}
+.empty{border:2px dashed var(--line);border-radius:10px;padding:32px;color:var(--steel);text-align:center}
+.notice{background:#fff7e0;border:1px solid #e8cf80;border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:.92rem}
+/* form */
+form{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:820px}
+form .full{grid-column:1/-1}
+@media(max-width:640px){form{grid-template-columns:1fr}}
+label{display:grid;gap:4px;font-weight:600;font-size:.92rem;color:var(--navy)}
+input,select,textarea{font:inherit;padding:10px 12px;border:1px solid #b7c4d9;border-radius:6px;background:#fff;color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+#status{grid-column:1/-1;padding:12px 16px;border-radius:6px;display:none}
+#status.ok{display:block;background:#e3f6ea;border:1px solid #8fd0a8}
+#status.err{display:block;background:#fde8e8;border:1px solid #e3a0a0}
+.hp{position:absolute;left:-9999px}
+footer{background:var(--navy);color:#b8c8e6;padding:40px 0;font-size:.92rem}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="#home" aria-label="ELECTRONIC ENGINEERING SERVICES home">
+   <svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="18" fill="#102a5c"/><path d="M18 52h24l10-22 12 42 10-20h8" stroke="#4da3ff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <span>ELECTRONIC<br>ENGINEERING SERVICES</span>
+  </a>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+   <ul>
+    <li><a href="#home">Home</a></li><li><a href="#about">About Us</a></li><li><a href="#founders">Our Founders</a></li>
+    <li><a href="#services">Services</a></li><li><a href="#projects">Projects</a></li><li><a href="#how">How We Work</a></li>
+    <li><a href="#industries">Industries</a></li><li><a href="#quote">Request a Quote</a></li><li><a href="#contact">Contact Us</a></li>
+    <li><a class="login" href="login.html">Login</a></li>
+   </ul>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <svg class="pcb" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g class="trace"><path d="M0 120h260l40 40h220l40-40h300l60 60h280"/><path d="M0 300h180l60 60h340l50-50h200l60 60h310"/><path d="M0 480h400l40-40h260l40 40h460"/><path d="M700 0v110l60 60v130M300 600V470l50-50V330"/></g>
+  <g fill="#0a1f44" stroke="#2a5db0" stroke-width="2"><circle cx="300" cy="160" r="7"/><circle cx="580" cy="120" r="7"/><circle cx="760" cy="170" r="7"/><circle cx="240" cy="360" r="7"/><circle cx="640" cy="310" r="7"/><circle cx="440" cy="440" r="7"/><circle cx="740" cy="440" r="7"/></g>
+  <path class="pulse" d="M0 300h180l60 60h340l50-50h200l60 60h310"/>
+ </svg>
+ <div class="wrap">
+  <h1>Engineering Ideas Into Real-World Solutions.</h1>
+  <p>Electronic Engineering Services provides project-based engineering solutions in electronics, embedded systems, PCB development, FPGA, robotics, drones and automation.</p>
+  <div class="btns">
+   <a class="btn" href="#services">Explore Our Services</a>
+   <a class="btn ghost" href="#contact">Discuss Your Project</a>
+   <a class="btn ghost" href="#quote">Request a Quote</a>
+  </div>
+ </div>
+</section>
+
+<section id="about">
+ <div class="wrap">
+  <h2>About Us</h2>
+  <p class="lead">We are an engineering services company that works project by project. You bring the requirement; we study it, quote it, build it, test it and hand it over.</p>
+  <div class="grid">
+   <div class="card"><h3>Project-based model</h3><p>After you confirm a quotation, we arrange the components and resources that your project specifically needs. Nothing is bought or built before that.</p></div>
+   <div class="card"><h3>Our capabilities</h3><p>Circuit and PCB design, embedded firmware, FPGA and RTL, robotics, drone electronics, and instrumentation and automation systems.</p></div>
+   <div class="card"><h3>Our objective</h3><p>Deliver working, tested engineering that meets the requirement you gave us, with clear documentation and honest timelines.</p></div>
+   <div class="card"><h3>Commitment to quality</h3><p>Every project goes through testing and validation before delivery. We start in electronics and will add other engineering disciplines as we grow.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="alt" id="founders">
+ <div class="wrap">
+  <h2>Our Founders</h2>
+  <p class="lead">Talk directly to the people who will engineer your project.</p>
+  <div class="grid">
+   <article class="card founder"><div class="avatar" aria-hidden="true">PS</div><h3>Pathangi Shivaji Rao</h3><div class="role">Founder &amp; Owner</div><p><a href="tel:+919392717320">+91 9392717320</a></p><a class="btn wa" href="https://wa.me/919392717320" target="_blank" rel="noopener">WhatsApp</a></article>
+   <article class="card founder"><div class="avatar" aria-hidden="true">SK</div><h3>S. Karthik</h3><div class="role">Founder</div><p><a href="tel:+919059434081">+91 9059434081</a></p><a class="btn wa" href="https://wa.me/919059434081" target="_blank" rel="noopener">WhatsApp</a></article>
+   <article class="card founder"><div class="avatar" aria-hidden="true">S</div><h3>Sahil</h3><div class="role">Founder</div><p><a href="tel:+918639196046">+91 8639196046</a></p><a class="btn wa" href="https://wa.me/918639196046" target="_blank" rel="noopener">WhatsApp</a></article>
+  </div>
+ </div>
+</section>
+
+<section id="services">
+ <div class="wrap">
+  <h2>Services</h2>
+  <p class="lead">Six engineering areas, each delivered as a defined project with testing and validation.</p>
+  <div class="grid">
+   <div class="card svc"><h3>Electronics Engineering</h3><ul><li>Electronic circuit design</li><li>Schematic design</li><li>PCB design and development</li><li>PCB prototyping</li><li>Hardware integration</li><li>Electronics testing and debugging</li></ul></div>
+   <div class="card svc"><h3>Embedded Systems</h3><ul><li>ESP32 development</li><li>STM32 development</li><li>Arduino development</li><li>Embedded C programming</li><li>Microcontroller-based systems</li><li>Sensor integration</li><li>IoT solutions</li></ul></div>
+   <div class="card svc"><h3>FPGA and Digital Design</h3><ul><li>VHDL development</li><li>RTL design</li><li>FPGA implementation</li><li>Digital logic design</li><li>Simulation and verification</li><li>FPGA testing</li></ul></div>
+   <div class="card svc"><h3>Robotics Engineering</h3><ul><li>Robotics development</li><li>Robotic control systems</li><li>Embedded robotics</li><li>Robotics automation</li><li>Motor control systems</li><li>Sensor-based robotics</li></ul></div>
+   <div class="card svc"><h3>Drone and UAV Engineering</h3><ul><li>Drone electronics</li><li>UAV development</li><li>Drone control systems</li><li>Embedded drone systems</li><li>Flight-control integration</li><li>Drone prototyping and testing</li></ul></div>
+   <div class="card svc"><h3>Automation and Instrumentation</h3><ul><li>Industrial monitoring</li><li>Data acquisition</li><li>Sensor-based automation</li><li>Instrumentation systems</li><li>Hardware validation</li><li>Prototype development</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="alt" id="projects">
+ <div class="wrap">
+  <h2>Projects</h2>
+  <p class="lead">Completed projects, published after owner approval.</p>
+  <div id="projectList" class="grid"><div class="empty" style="grid-column:1/-1">Loading projects…</div></div>
+ </div>
+</section>
+
+<section id="how">
+ <div class="wrap">
+  <h2>How We Work</h2>
+  <p class="lead">Eight steps from your requirement to a delivered project.</p>
+  <ol class="steps">
+   <li>Customer shares project requirements.</li>
+   <li>We study technical requirements.</li>
+   <li>We prepare the quotation and project proposal.</li>
+   <li>Customer confirms the project.</li>
+   <li>We arrange project-specific components and resources.</li>
+   <li>We develop the engineering solution.</li>
+   <li>We perform testing and validation.</li>
+   <li>We deliver the completed project.</li>
+  </ol>
+ </div>
+</section>
+
+<section class="alt" id="industries">
+ <div class="wrap">
+  <h2>Industries We Serve</h2>
+  <p class="lead">We work with organizations of any size that need engineering built to a requirement.</p>
+  <div class="grid">
+   <div class="card">Government and research organizations</div><div class="card">Public Sector Undertakings</div><div class="card">Educational institutions</div>
+   <div class="card">Startups</div><div class="card">Industrial organizations</div><div class="card">Private companies</div>
+  </div>
+ </div>
+</section>
+
+<section id="quote">
+ <div class="wrap">
+  <h2>Request a Quote</h2>
+  <p class="lead">Tell us what you need built. A founder will review it and reply by email or phone.</p>
+  <div id="cfgNotice" class="notice" hidden>This form is not connected to a database yet. Add your Supabase URL and anon key in the CONFIG block of this file (see setup notes) before it can accept enquiries.</div>
+  <form id="quoteForm" novalidate>
+   <label>Customer name<input name="customer_name" required autocomplete="name"></label>
+   <label>Organization name<input name="organization" required autocomplete="organization"></label>
+   <label>Email address<input type="email" name="email" required autocomplete="email"></label>
+   <label>Phone number<input type="tel" name="phone" required autocomplete="tel"></label>
+   <label class="full">Project title<input name="project_title" required></label>
+   <label>Engineering discipline
+    <select name="discipline" required><option value="">Select…</option><option>Electronics Engineering</option><option>Embedded Systems</option><option>FPGA and Digital Design</option><option>Robotics Engineering</option><option>Drone and UAV Engineering</option><option>Automation and Instrumentation</option><option>Other</option></select></label>
+   <label>Estimated budget<input name="budget" placeholder="e.g. ₹50,000"></label>
+   <label class="full">Project description<textarea name="description" required></textarea></label>
+   <label>Expected delivery date<input type="date" name="delivery_date"></label>
+   <label>Project document (PDF, DOC, image; max 10 MB)<input type="file" name="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.zip"></label>
+   <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <div class="full"><button class="btn" type="submit" id="send">Send enquiry</button></div>
+   <div id="status" role="status" aria-live="polite"></div>
+  </form>
+ </div>
+</section>
+
+<section class="alt" id="contact">
+ <div class="wrap">
+  <h2>Contact Us</h2>
+  <p class="lead">Call or message any founder directly. For written enquiries, email <a href="mailto:electronengineeringservices1@gmail.com">electronengineeringservices1@gmail.com</a>.</p>
+  <div class="grid">
+   <div class="card"><h3>Pathangi Shivaji Rao</h3><p class="role">Founder &amp; Owner</p><p><a href="tel:+919392717320">+91 9392717320</a></p><p style="margin-top:10px"><a class="btn wa" href="https://wa.me/919392717320" target="_blank" rel="noopener">WhatsApp</a></p></div>
+   <div class="card"><h3>S. Karthik</h3><p class="role">Founder</p><p><a href="tel:+919059434081">+91 9059434081</a></p><p style="margin-top:10px"><a class="btn wa" href="https://wa.me/919059434081" target="_blank" rel="noopener">WhatsApp</a></p></div>
+   <div class="card"><h3>Sahil</h3><p class="role">Founder</p><p><a href="tel:+918639196046">+91 8639196046</a></p><p style="margin-top:10px"><a class="btn wa" href="https://wa.me/918639196046" target="_blank" rel="noopener">WhatsApp</a></p></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <strong style="color:#fff">ELECTRONIC ENGINEERING SERVICES</strong><br>
+  Engineering Ideas Into Real-World Solutions.<br>
+  <span>© <span id="yr"></span> Electronic Engineering Services. Team members: <a href="login.html">log in</a>.</span>
+ </div>
+</footer>
+
+<script>
+/* ===== CONFIG: paste your Supabase project values here (anon key is public by design; security comes from Row Level Security) ===== */
+const CONFIG = {
+  SUPABASE_URL: "",       // e.g. https://abcdxyz.supabase.co
+  SUPABASE_ANON_KEY: "",  // Project Settings → API → anon public key
+  FILE_BUCKET: "enquiry-files"
+};
+/* ================================================================================================================================ */
+const $ = s => document.querySelector(s);
+const ready = !!(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY);
+const hdr = () => ({apikey: CONFIG.SUPABASE_ANON_KEY, Authorization: "Bearer " + CONFIG.SUPABASE_ANON_KEY});
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+$("#yr").textContent = new Date().getFullYear();
+$("#menu").onclick = e => { const n = $("#nav"); const o = n.classList.toggle("open"); e.target.setAttribute("aria-expanded", o); };
+document.querySelectorAll("#nav a").forEach(a => a.addEventListener("click", () => $("#nav").classList.remove("open")));
+if (!ready) $("#cfgNotice").hidden = false;
+
+/* Published projects: only rows the owner approved (published = true) are readable by the public via RLS */
+async function loadProjects() {
+  const box = $("#projectList");
+  if (!ready) { box.innerHTML = '<div class="empty" style="grid-column:1/-1">Projects will appear here once the owner publishes them.</div>'; return; }
+  try {
+    const r = await fetch(CONFIG.SUPABASE_URL + "/rest/v1/projects?published=eq.true&order=completed_on.desc&select=*", {headers: hdr()});
+    if (!r.ok) throw new Error(r.status);
+    const rows = await r.json();
+    if (!rows.length) { box.innerHTML = '<div class="empty" style="grid-column:1/-1">No published projects yet. Check back soon.</div>'; return; }
+    box.innerHTML = rows.map(p => `
+      <article class="card proj">
+        ${p.image_url ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">` : ""}
+        ${p.video_url ? `<video src="${esc(p.video_url)}" controls preload="none"></video>` : ""}
+        <h3>${esc(p.name)}</h3>
+        <div class="role">${esc(p.discipline)}</div>
+        <p>${esc(p.description)}</p>
+        <div class="tags">${(p.technologies || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>
+        ${p.results ? `<p><strong>Results:</strong> ${esc(p.results)}</p>` : ""}
+      </article>`).join("");
+  } catch (e) {
+    box.innerHTML = '<div class="empty" style="grid-column:1/-1">Projects could not be loaded. Please refresh the page.</div>';
+  }
+}
+loadProjects();
+
+/* Quote form: uploads the file, then stores the enquiry. Email to the company Gmail is sent server-side (database webhook → Edge Function). */
+$("#quoteForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target, st = $("#status"), btn = $("#send");
+  const show = (cls, msg) => { st.className = cls; st.textContent = msg; };
+  if (f.website.value) return;                       // honeypot
+  if (!f.checkValidity()) { f.reportValidity(); return; }
+  if (!ready) { show("err", "This form is not connected to the database yet, so your enquiry was not sent. Please call or WhatsApp a founder, or email electronengineeringservices1@gmail.com."); return; }
+  const file = f.file.files[0];
+  if (file && file.size > 10 * 1024 * 1024) { show("err", "The attachment is larger than 10 MB. Please send a smaller file."); return; }
+  btn.disabled = true; show("", ""); st.style.display = "none";
+  try {
+    let path = null;
+    if (file) {
+      path = crypto.randomUUID() + "/" + file.name.replace(/[^\w.\-]+/g, "_");
+      const u = await fetch(`${CONFIG.SUPABASE_URL}/storage/v1/object/${CONFIG.FILE_BUCKET}/${path}`, {method: "POST", headers: {...hdr(), "Content-Type": file.type || "application/octet-stream"}, body: file});
+      if (!u.ok) throw new Error("upload");
+    }
+    const body = {customer_name: f.customer_name.value.trim(), organization: f.organization.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(),
+      project_title: f.project_title.value.trim(), discipline: f.discipline.value, description: f.description.value.trim(), budget: f.budget.value.trim() || null,
+      delivery_date: f.delivery_date.value || null, attachment_path: path};
+    const r = await fetch(CONFIG.SUPABASE_URL + "/rest/v1/enquiries", {method: "POST", headers: {...hdr(), "Content-Type": "application/json", Prefer: "return=minimal"}, body: JSON.stringify(body)});
+    if (!r.ok) throw new Error("insert");
+    f.reset(); show("ok", "Enquiry received. A founder will contact you by email or phone.");
+  } catch (err) {
+    show("err", "Your enquiry could not be saved. Please try again, or call or WhatsApp a founder.");
+  } finally { btn.disabled = false; }
+});
+</script>
+</body>
+</html>
